@@ -1,69 +1,102 @@
-import Image from "next/image";
-import styles from "./page.module.css";
+'use client';
 
-export default function Home() {
+import { useState } from 'react';
+import TopBanner from '@/components/TopBanner';
+import Navbar from '@/components/Navbar';
+import HeroSection from '@/components/HeroSection';
+import FacilitiesSection from '@/components/FacilitiesSection';
+import AboutSection from '@/components/AboutSection';
+import FunctionalSection from '@/components/FunctionalSection';
+import ServicesSection from '@/components/ServicesSection';
+import ClubPromoSection from '@/components/ClubPromoSection';
+import TrainersSection from '@/components/TrainersSection';
+import TestimonialsSection from '@/components/TestimonialsSection';
+import BlogSection from '@/components/BlogSection';
+import FaqSection from '@/components/FaqSection';
+import Footer from '@/components/Footer';
+import BespokeModal, { ModalPayload } from '@/components/BespokeModal';
+import { BlogArticle, ServiceItem, TrainerItem } from '@/data/homeData';
+import styles from './page.module.css';
+
+export default function HomePage() {
+  const [activeModal, setActiveModal] = useState<ModalPayload | null>(null);
+
+  const openBookingModal = (title = 'Book Your Bespoke Call') => {
+    setActiveModal({
+      kind: 'booking',
+      badge: 'FitBegin Coaching',
+      title,
+      subtitle:
+        'Share your fitness goals and preferred schedule. A certified coach will contact you shortly.',
+    });
+  };
+
+  const handleSelectService = (service: ServiceItem) => {
+    setActiveModal({
+      kind: 'info',
+      badge: 'Program Overview',
+      title: service.title,
+      subtitle: service.summary,
+    });
+  };
+
+  const handleSelectTrainer = (trainer: TrainerItem) => {
+    setActiveModal({
+      kind: 'booking',
+      badge: trainer.role,
+      title: `Train with ${trainer.name}`,
+      subtitle: trainer.specialty,
+    });
+  };
+
+  const handleOpenArticle = (article: BlogArticle) => {
+    setActiveModal({
+      kind: 'info',
+      badge: article.category,
+      title: article.title,
+      subtitle: article.content,
+    });
+  };
+
   return (
-    <div className={styles.page}>
+    <>
+      <TopBanner
+        onClaimOffer={() => openBookingModal('Claim Your Free 7-Day Studio Trial')}
+      />
+      <Navbar onOpenBespokeModal={() => openBookingModal('Request a Free Consultation')} />
+
       <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
+        <HeroSection />
+        <FacilitiesSection />
+        <AboutSection
+          onLearnMore={() =>
+            setActiveModal({
+              kind: 'info',
+              badge: 'Our Philosophy',
+              title: 'Train for Life, Not Likes',
+              subtitle:
+                'FitBegin focuses on purposeful functional training—combining strength, mobility, biomechanics, and supportive coaching to keep you strong outside the gym too.',
+            })
+          }
         />
-        <div className={styles.intro}>
-          <h1>
-            To get started, edit the{" "}
-            <code className={styles.code}>page.tsx</code> file.
-          </h1>
-          <p>
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className={styles.secondary}
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
+        <FunctionalSection
+          onBookTrial={() => openBookingModal('Book Your Free Movement Assessment')}
+        />
+        <ServicesSection onSelectService={handleSelectService} />
+        <ClubPromoSection
+          onExploreNow={() => openBookingModal('Schedule a Studio Tour')}
+        />
+        <TrainersSection onSelectTrainer={handleSelectTrainer} />
+        <TestimonialsSection />
+        <BlogSection onOpenArticle={handleOpenArticle} />
+        <FaqSection />
       </main>
-    </div>
+
+      <Footer
+        onOpenCuratorModal={() => openBookingModal('Book Your Free Trial Session')}
+      />
+
+      <BespokeModal modal={activeModal} onClose={() => setActiveModal(null)} />
+    </>
   );
 }

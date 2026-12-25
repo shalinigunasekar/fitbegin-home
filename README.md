@@ -1,36 +1,46 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# FITBEGIN — Functional Fitness Studio Homepage
 
-## Getting Started
+## Project Overview
+FITBEGIN is a responsive, interactive fitness studio homepage built with **Next.js (App Router)**, **React**, **TypeScript**, and **CSS Modules**. It combines a bold, high-contrast athletic hero banner with clean modular sections covering studio facilities, company mission, functional movement science, training programs, club gallery, trainers, member testimonials, fitness blog bento grid, an interactive FAQ accordion, and a studio footer.
 
-First, run the development server:
+### Key Features
+- **Top Announcement Banner & Sticky Navbar:** Dismissible studio trial bar and sticky navigation with active link state and a mobile hamburger drawer.
+- **Full-Width Hero Banner:** Left-aligned athlete spotlight with smooth edge blending, bold uppercase display typography, subtle zoom/ambient animations, and working **JOIN NOW** and **EXPLORE PROGRAMS** actions.
+- **Interactive Modals & Forms:** Validated consultation/trial booking modal (`BespokeModal`) triggered from CTAs, service cards, and trainer cards, plus a validated newsletter subscription form in the footer.
+- **Blog Bento Grid & FAQ Accordion:** Clickable blog article previews, category tag filter pills, and expandable/collapsible FAQ items.
+- **Scroll Animations & Accessibility:** IntersectionObserver-powered reveal animations (`RevealOnScroll`), semantic HTML, keyboard `Escape` support, and `prefers-reduced-motion` support.
+- **Responsive Design:** Tested across `1440px`, `1024px`, `768px`, `425px`, and `320px` viewports with zero horizontal overflow.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+---
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Technology Used
+- **Framework:** Next.js 16 (App Router, Turbopack)
+- **UI Library:** React
+- **Language:** TypeScript
+- **Styling:** CSS Modules & CSS Custom Properties (`app/globals.css`)
+- **Fonts:** `Plus Jakarta Sans` and `Inter` via `next/font/google`
+- **Icons:** `lucide-react`
+- **Image Optimization:** `next/image`
+- **Linting:** ESLint (`eslint-config-next`)
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+---
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Dependencies
+Core packages (see `package.json` for exact installed versions):
+- **Runtime Dependencies:**
+  - `next` — React full-stack framework (App Router, image/font optimization, static generation)
+  - `react` & `react-dom` — Component rendering and hooks
+  - `lucide-react` — Crisp UI icons
+- **Development Dependencies:**
+  - `typescript` — Static type checking
+  - `@types/node`, `@types/react`, `@types/react-dom` — TypeScript type definitions
+  - `eslint`, `eslint-config-next` — Code quality and React Hooks linting
 
-## Learn More
+---
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Installation Instructions
+1. **Prerequisites:** Install **Node.js** (LTS v18+ recommended) and **Git**.
+2. **Clone the repository:**
+   ```bash
+   git clone <YOUR_GITHUB_REPOSITORY_URL>
+   cd fitbegin-home

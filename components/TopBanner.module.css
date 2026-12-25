@@ -1,0 +1,89 @@
+.bar {
+  background: linear-gradient(90deg, #1e2235 0%, #4e56a6 55%, #2b325c 100%);
+  color: #ffffff;
+  padding-block: 0.55rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.message {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+.badge {
+  background-color: #e2f291;
+  color: #111316;
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  padding: 0.2rem 0.55rem;
+  border-radius: var(--radius-full);
+  flex-shrink: 0;
+}
+
+.text {
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: #f8fafc;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  flex-shrink: 0;
+}
+
+.ctaBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  background-color: #ffffff;
+  color: #181a24;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.35rem 0.85rem;
+  border-radius: var(--radius-full);
+  white-space: nowrap;
+  transition: transform var(--transition-base), opacity var(--transition-base);
+}
+
+.ctaBtn:hover {
+  transform: translateY(-1px);
+  opacity: 0.92;
+}
+
+.closeBtn {
+  color: rgba(255, 255, 255, 0.8);
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  transition: background-color var(--transition-base), color var(--transition-base);
+}
+
+.closeBtn:hover {
+  background-color: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+}
+
+@media (max-width: 640px) {
+  .inner {
+    gap: 0.5rem;
+  }
+
+  .text {
+    font-size: 0.75rem;
+  }
+}

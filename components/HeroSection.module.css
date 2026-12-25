@@ -1,0 +1,339 @@
+.hero {
+  position: relative;
+  width: 100%;
+  min-height: clamp(560px, calc(100vh - 72px), 780px);
+  display: flex;
+  align-items: stretch;
+  overflow: hidden;
+  background-color: #070913;
+  background-image:
+    radial-gradient(circle at 26% 42%, rgba(78, 86, 166, 0.28) 0%, rgba(11, 13, 24, 0.94) 50%, #070913 100%);
+  color: #ffffff;
+}
+
+.textureLayer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.26;
+  background-image:
+    repeating-linear-gradient(
+      -28deg,
+      rgba(255, 255, 255, 0.03) 0px,
+      rgba(255, 255, 255, 0.03) 1px,
+      transparent 1px,
+      transparent 18px
+    );
+}
+
+.ambientGlow {
+  position: absolute;
+  inset: -12%;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 74% 54%, rgba(99, 184, 236, 0.2) 0%, transparent 44%),
+    radial-gradient(circle at 24% 38%, rgba(199, 162, 232, 0.14) 0%, transparent 38%);
+  animation: ambientDrift 14s ease-in-out infinite alternate;
+}
+
+.grid {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 0.92fr 1.08fr;
+  align-items: center;
+  gap: 2.5rem;
+  min-height: inherit;
+}
+
+/* LEFT: Athlete Spotlight with Seamless Edge Blend */
+.mediaCol {
+  position: relative;
+  height: 100%;
+  min-height: clamp(460px, calc(100vh - 72px), 780px);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  overflow: hidden;
+  min-width: 0;
+}
+
+.spotlightBackdrop {
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  width: 92%;
+  aspect-ratio: 1 / 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(99, 184, 236, 0.18) 0%,
+    rgba(78, 86, 166, 0.1) 44%,
+    transparent 72%
+  );
+  pointer-events: none;
+}
+
+.athleteWrap {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  -webkit-mask-image: radial-gradient(ellipse 78% 84% at 50% 48%, #000000 52%, transparent 98%);
+  mask-image: radial-gradient(ellipse 78% 84% at 50% 48%, #000000 52%, transparent 98%);
+  animation: subtleZoom 18s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.athleteImage {
+  object-fit: cover;
+  object-position: top center;
+  filter: contrast(1.06) brightness(0.96);
+}
+
+.edgeFade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, #070913 0%, transparent 18%, transparent 76%, #070913 100%),
+    linear-gradient(180deg, rgba(7, 9, 19, 0.45) 0%, transparent 18%, transparent 78%, #070913 100%);
+}
+
+/* RIGHT: Unique FITBEGIN Editorial Typography */
+.contentCol {
+  position: relative;
+  z-index: 3;
+  padding-block: 3.5rem;
+  min-width: 0;
+}
+
+.brandTag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.38rem 0.9rem;
+  border-radius: 999px;
+  background-color: rgba(99, 184, 236, 0.14);
+  border: 1px solid rgba(99, 184, 236, 0.42);
+  color: #63b8ec;
+  font-family: var(--font-jakarta), sans-serif;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  margin-bottom: 1.25rem;
+  animation: fadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.title {
+  display: flex;
+  flex-direction: column;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  line-height: 0.98;
+  margin-bottom: 1.2rem;
+  transform: skewX(-4deg);
+  transform-origin: left center;
+  animation: fadeUp 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
+}
+
+.titleRed {
+  font-size: clamp(1.55rem, 3.2vw, 2.75rem);
+  font-weight: 800;
+  color: #63b8ec;
+  letter-spacing: 0.03em;
+  margin-bottom: 0.35rem;
+  text-shadow: 0 4px 22px rgba(99, 184, 236, 0.32);
+}
+
+.titleWhite {
+  font-size: clamp(2.5rem, 5.4vw, 4.75rem);
+  font-weight: 800;
+  color: #ffffff;
+  text-shadow: 0 10px 34px rgba(0, 0, 0, 0.7);
+}
+
+.flareLine {
+  width: min(100%, 420px);
+  height: 3px;
+  border-radius: 999px;
+  margin-bottom: 1.4rem;
+  background: linear-gradient(
+    90deg,
+    #4e56a6 0%,
+    #63b8ec 48%,
+    #c7a2e8 72%,
+    transparent 100%
+  );
+  box-shadow: 0 0 18px rgba(99, 184, 236, 0.65);
+  animation: fadeUp 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.16s both;
+}
+
+.subtitle {
+  max-width: 530px;
+  font-size: clamp(0.95rem, 1.2vw, 1.08rem);
+  color: #cbd5e1;
+  line-height: 1.65;
+  margin-bottom: 2.1rem;
+  animation: fadeUp 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.22s both;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  animation: fadeUp 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.3s both;
+}
+
+.primaryBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  padding: 0.98rem 2.1rem;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #5b63d3 0%, #63b8ec 100%);
+  color: #ffffff;
+  font-family: var(--font-jakarta), sans-serif;
+  font-size: 0.88rem;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  box-shadow: 0 10px 28px rgba(99, 184, 236, 0.32);
+  transition: transform var(--transition-base), box-shadow var(--transition-base),
+    filter var(--transition-base);
+}
+
+.primaryBtn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 34px rgba(99, 184, 236, 0.48);
+  filter: brightness(1.06);
+}
+
+.secondaryBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.96rem 1.85rem;
+  border-radius: 999px;
+  border: 1.5px solid rgba(255, 255, 255, 0.38);
+  background-color: rgba(255, 255, 255, 0.05);
+  color: #ffffff;
+  font-family: var(--font-jakarta), sans-serif;
+  font-size: 0.86rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: background-color var(--transition-base),
+    border-color var(--transition-base), transform var(--transition-base);
+}
+
+.secondaryBtn:hover {
+  background-color: #ffffff;
+  border-color: #ffffff;
+  color: #070913;
+  transform: translateY(-2px);
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes subtleZoom {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.055);
+  }
+}
+
+@keyframes ambientDrift {
+  from {
+    transform: translate3d(-1.5%, -1%, 0) scale(1);
+  }
+  to {
+    transform: translate3d(1.5%, 1.5%, 0) scale(1.04);
+  }
+}
+
+@media (max-width: 960px) {
+  .hero {
+    min-height: auto;
+    padding-bottom: 1.5rem;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+
+  .mediaCol {
+    min-height: 390px;
+    max-height: 440px;
+  }
+
+  .contentCol {
+    padding-block: 0.5rem 2.25rem;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .title {
+    transform: skewX(-2deg);
+    transform-origin: center;
+    align-items: center;
+  }
+
+  .flareLine {
+    margin-inline: auto;
+  }
+
+  .actions {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .mediaCol {
+    min-height: 310px;
+    max-height: 350px;
+  }
+
+  .title {
+    transform: none;
+  }
+
+  .actions {
+    width: 100%;
+    flex-direction: column;
+  }
+
+  .primaryBtn,
+  .secondaryBtn {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ambientGlow,
+  .athleteWrap,
+  .brandTag,
+  .title,
+  .flareLine,
+  .subtitle,
+  .actions {
+    animation: none !important;
+  }
+}

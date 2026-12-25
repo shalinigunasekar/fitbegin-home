@@ -1,0 +1,104 @@
+.section {
+  padding-block: var(--space-xl);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2.5rem;
+  max-width: 880px;
+  margin-inline: auto;
+}
+
+.card {
+  position: relative;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 1.5rem;
+  text-align: center;
+  transition: transform var(--transition-base);
+}
+
+.card:hover {
+  transform: translateY(-6px);
+}
+
+.domeBackdrop {
+  position: absolute;
+  top: 2.25rem;
+  width: min(100%, 340px);
+  height: calc(100% - 3.5rem);
+  background: linear-gradient(180deg, #ede9fb 0%, #f5f3fc 100%);
+  border-radius: 170px 170px 24px 24px;
+  z-index: 0;
+}
+
+.dashedRing {
+  position: absolute;
+  top: 0.75rem;
+  width: min(68%, 245px);
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  border: 1.5px dashed rgba(120, 110, 180, 0.4);
+  z-index: 1;
+}
+
+.portraitWrap {
+  position: relative;
+  z-index: 2;
+  width: min(60%, 215px);
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 12px 24px rgba(107, 99, 153, 0.14);
+}
+
+.portrait {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  transform-origin: top center;
+  transition: transform 0.35s ease;
+}
+
+.card:hover .portrait {
+  transform: scale(1.04);
+}
+
+.nameplate {
+  position: relative;
+  z-index: 3;
+  margin-top: -18px;
+  width: min(72%, 250px);
+  padding: 0.85rem 1.25rem;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #6b6399 0%, #837bb3 100%);
+  color: #ffffff;
+  box-shadow: 0 12px 24px rgba(107, 99, 153, 0.25);
+}
+
+.name {
+  font-size: 1.02rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.role {
+  display: block;
+  font-size: 0.75rem;
+  color: rgba(255, 255, 255, 0.85);
+  margin-top: 0.15rem;
+}
+
+@media (max-width: 640px) {
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+}
