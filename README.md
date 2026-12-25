@@ -1,15 +1,15 @@
 # FITBEGIN — Functional Fitness Studio Homepage
 
 ## Project Overview
-FITBEGIN is a responsive, interactive fitness studio homepage built with **Next.js (App Router)**, **React**, **TypeScript**, and **CSS Modules**. It combines a bold, high-contrast athletic hero banner with clean modular sections covering studio facilities, company mission, functional movement science, training programs, club gallery, trainers, member testimonials, fitness blog bento grid, an interactive FAQ accordion, and a studio footer.
+FITBEGIN is a responsive, interactive fitness studio homepage built with **Next.js (App Router)**, **React**, **TypeScript**, and **CSS Modules**. It features a full-width dark athletic hero banner, top trial announcement bar, sticky navigation with mobile drawer, facilities grid, company overview, functional movement pillars, training services, studio gallery, trainer profiles, member testimonials, fitness blog bento grid, interactive FAQ accordion, validated booking/newsletter forms, and a studio footer.
 
 ### Key Features
-- **Top Announcement Banner & Sticky Navbar:** Dismissible studio trial bar and sticky navigation with active link state and a mobile hamburger drawer.
+- **Top Announcement Banner & Sticky Navbar:** Dismissible studio trial bar and sticky navigation with active indicator and accessible mobile hamburger menu.
 - **Full-Width Hero Banner:** Left-aligned athlete spotlight with smooth edge blending, bold uppercase display typography, subtle zoom/ambient animations, and working **JOIN NOW** and **EXPLORE PROGRAMS** actions.
-- **Interactive Modals & Forms:** Validated consultation/trial booking modal (`BespokeModal`) triggered from CTAs, service cards, and trainer cards, plus a validated newsletter subscription form in the footer.
-- **Blog Bento Grid & FAQ Accordion:** Clickable blog article previews, category tag filter pills, and expandable/collapsible FAQ items.
-- **Scroll Animations & Accessibility:** IntersectionObserver-powered reveal animations (`RevealOnScroll`), semantic HTML, keyboard `Escape` support, and `prefers-reduced-motion` support.
-- **Responsive Design:** Tested across `1440px`, `1024px`, `768px`, `425px`, and `320px` viewports with zero horizontal overflow.
+- **Interactive Modals & Forms:** Client-side validated consultation/trial booking modal (`BespokeModal`) and footer newsletter subscription form.
+- **Blog Bento Grid & FAQ Accordion:** Clickable blog article previews, category tag filters, and expandable/collapsible FAQ items.
+- **Scroll Animations & Accessibility:** IntersectionObserver-powered reveal animations (`RevealOnScroll`), semantic HTML, keyboard `Escape` handling, and `prefers-reduced-motion` support.
+- **Responsive Layout:** Tested across `1440px`, `1024px`, `768px`, `425px`, and `320px` viewports with no horizontal scrolling.
 
 ---
 
@@ -26,21 +26,33 @@ FITBEGIN is a responsive, interactive fitness studio homepage built with **Next.
 ---
 
 ## Dependencies
-Core packages (see `package.json` for exact installed versions):
+Core packages defined in `package.json`:
 - **Runtime Dependencies:**
-  - `next` — React full-stack framework (App Router, image/font optimization, static generation)
-  - `react` & `react-dom` — Component rendering and hooks
-  - `lucide-react` — Crisp UI icons
+  - `next` — Next.js App Router framework, static generation, font/image optimization
+  - `react` & `react-dom` — UI rendering and client state hooks
+  - `lucide-react` — UI icon library
 - **Development Dependencies:**
-  - `typescript` — Static type checking
-  - `@types/node`, `@types/react`, `@types/react-dom` — TypeScript type definitions
-  - `eslint`, `eslint-config-next` — Code quality and React Hooks linting
+  - `typescript` — Static type safety
+  - `@types/node`, `@types/react`, `@types/react-dom` — TypeScript definitions
+  - `eslint`, `eslint-config-next` — Linting and React Hooks validation
+
+---
+
+## Environment Configuration Details
+No private API keys, database credentials, or mandatory `.env` secrets are required to run or build this project.
+
+| Variable | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `NODE_ENV` | No | `development` / `production` | Managed automatically by `next dev` and `next build` |
+| `PORT` | No | `3000` | Optional local server port override (e.g., `npx next start -p 3001`) |
+
+If future backend API integration is added, create a `.env.local` file in the project root (ignored by `.gitignore`) for server-side secrets.
 
 ---
 
 ## Installation Instructions
-1. **Prerequisites:** Install **Node.js** (LTS v18+ recommended) and **Git**.
+1. **Prerequisites:** Install **Node.js** (LTS v18+) and **Git**.
 2. **Clone the repository:**
    ```bash
-   git clone <YOUR_GITHUB_REPOSITORY_URL>
+   git clone https://github.com/shalinigunasekar/fitbegin-home.git
    cd fitbegin-home
